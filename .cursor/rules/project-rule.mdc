@@ -1,0 +1,27 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+# Habit Tracker
+I'm developing a habit tracker app for the user to create, delete, edit and delete habits, which can be marked as done every day. For this, the app needs a main screen with a weekly view of the calendar (Monday to Sunday), which can be scrollable (swiped right or left) to see previous or upcoming days in the calendar. Each day of the week can be selectable and depending on the selected day, it will show a list of habits with checkboxes for each that can be used to mark a habit as donde that day.
+
+The app will also have a bottom bar which will contain a tab to access statistics based on the habits throughout the time, a main and centered rounded add icon to add a new habit, and a third tab to access some settings.
+
+# Tecnologies and libraries
+- Jetpack compose as interface system.
+- Material 3 as design system.
+- Kotlin as the programming language.
+- ViewModels from MVVM to communicate the UI and data layer
+- Dagger Hilt for dependency injection.
+- Room for data persistance, remember to use KSP and not KAPT for the the dependencies that generate code, like the room compiler.
+
+# Architecture
+The app needs to use the Model-View-ViewModel architecture, having:
+- presentation layer. For the UI with Jeptack compose
+- domain layer. For the use cases, models, repository interfaces
+- data layer. For database (room), models, repository implementations, services.
+
+# Extra rules
+- Every time you finish generation some code, compile it to make sure that there are no problems. For this purpose, use kotlinCompileDebug.
+- Although you think that the build.gradle.kts are incorrect. The ones that you have right now are valid. If you have to modify libs.verions.toml o the gradle files, simply add the new code that it's needed, but don't change the existing code.

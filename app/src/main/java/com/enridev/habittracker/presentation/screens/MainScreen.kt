@@ -1,0 +1,55 @@
+package com.enridev.habittracker.presentation.screens
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.enridev.habittracker.presentation.components.HabitList
+import com.enridev.habittracker.presentation.components.WeekCalendar
+import com.enridev.habittracker.presentation.model.DayUiModel
+import com.enridev.habittracker.presentation.viewmodel.MainViewModel
+
+@Composable
+fun MainScreen(
+    modifier: Modifier = Modifier,
+    viewModel: MainViewModel = viewModel()
+) {
+    val uiState by viewModel.uiState.collectAsState()
+    
+    Scaffold(
+        modifier = modifier.fillMaxSize()
+    ) { paddingValues ->
+        Surface(
+            color = MaterialTheme.colorScheme.background,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(paddingValues)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                WeekCalendar(
+                    days = uiState.days,
+                    onDaySelected = { day -> 
+                        viewModel.selectDate(day.date)
+                    }
+                )
+                
+                HabitList(
+                    habits = uiState.habits,
+                    onToggleCompletion = { habitId ->
+                        viewModel.toggleHabitCompletion(habitId)
+                    }
+                )
+            }
+        }
+    }
+} 
