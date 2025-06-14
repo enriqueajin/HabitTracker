@@ -90,8 +90,16 @@ class MainViewModel : ViewModel() {
                 day.copy(isSelected = day.date == date)
             }
             
+            // If the selected date is not in our current list, add it
+            val hasSelectedDate = updatedDays.any { it.isSelected }
+            val finalDays = if (!hasSelectedDate) {
+                updatedDays + DayUiModel(date = date, isSelected = true)
+            } else {
+                updatedDays
+            }
+            
             currentState.copy(
-                days = updatedDays,
+                days = finalDays,
                 selectedDate = date
             )
         }

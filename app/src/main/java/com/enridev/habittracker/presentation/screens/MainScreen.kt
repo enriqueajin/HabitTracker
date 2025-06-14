@@ -11,11 +11,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.enridev.habittracker.presentation.components.HabitList
 import com.enridev.habittracker.presentation.components.WeekCalendar
 import com.enridev.habittracker.presentation.model.DayUiModel
 import com.enridev.habittracker.presentation.viewmodel.MainViewModel
+import java.time.LocalDate
 
 @Composable
 fun MainScreen(
@@ -52,4 +54,10 @@ fun MainScreen(
             }
         }
     }
-} 
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun MainScreenPreview(modifier: Modifier = Modifier) {
+    MainScreen()
+}

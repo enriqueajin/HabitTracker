@@ -29,16 +29,12 @@ fun DayItem(
     modifier: Modifier = Modifier
 ) {
     val backgroundColor = if (day.isSelected) {
-        MaterialTheme.colorScheme.primary
+        Color.Cyan
     } else {
         MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
     }
     
-    val textColor = if (day.isSelected) {
-        Color.White
-    } else {
-        MaterialTheme.colorScheme.onSurface
-    }
+    val textColor = MaterialTheme.colorScheme.onSurface
     
     val shape = if (day.isSelected) {
         RoundedCornerShape(50)
