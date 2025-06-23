@@ -1,17 +1,18 @@
 package com.enridev.habittracker.presentation.viewmodel
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Person
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import com.enridev.habittracker.R
 import com.enridev.habittracker.presentation.model.DayUiModel
 import com.enridev.habittracker.presentation.model.HabitUiModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import java.time.LocalDate
-import java.time.temporal.ChronoUnit
 
 class MainViewModel : ViewModel() {
 
@@ -52,7 +53,7 @@ class MainViewModel : ViewModel() {
             HabitUiModel(
                 id = 1,
                 title = "Have a walk",
-                iconId = R.drawable.ic_walk,
+                icon = Icons.Filled.Person,
                 color = 0xFF3B82F6.toInt(),
                 description = "",
                 isCompleted = false
@@ -60,7 +61,7 @@ class MainViewModel : ViewModel() {
             HabitUiModel(
                 id = 2,
                 title = "Eat healthily",
-                iconId = R.drawable.ic_food,
+                icon = Icons.Default.Favorite,
                 color = 0xFFF59E0B.toInt(),
                 description = "",
                 isCompleted = false
@@ -68,7 +69,7 @@ class MainViewModel : ViewModel() {
             HabitUiModel(
                 id = 3,
                 title = "Back exercises",
-                iconId = R.drawable.ic_exercise,
+                icon = Icons.Default.Build,
                 color = 0xFF8B5CF6.toInt(),
                 description = "",
                 isCompleted = false
@@ -76,7 +77,7 @@ class MainViewModel : ViewModel() {
             HabitUiModel(
                 id = 4,
                 title = "No porn",
-                iconId = R.drawable.ic_no,
+                icon = Icons.Default.Delete,
                 color = 0xFFEF4444.toInt(),
                 description = "Stay Strong",
                 isCompleted = false

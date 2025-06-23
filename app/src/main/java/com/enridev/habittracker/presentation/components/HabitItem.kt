@@ -22,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.enridev.habittracker.presentation.model.HabitUiModel
@@ -60,7 +59,7 @@ fun HabitItem(
                         .background(habitColor)
                 ) {
                     Icon(
-                        painter = painterResource(id = habit.iconId),
+                        imageVector = habit.icon,
                         contentDescription = null,
                         tint = Color.White,
                         modifier = Modifier.size(24.dp)

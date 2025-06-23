@@ -1,11 +1,12 @@
 package com.enridev.habittracker.presentation.model
 
+import androidx.compose.ui.graphics.vector.ImageVector
 import java.time.LocalDate
 
 data class HabitUiModel(
     val id: Long,
     val title: String,
-    val iconId: Int,
+    val icon: ImageVector,
     val color: Int,
     val description: String,
     val isCompleted: Boolean,
