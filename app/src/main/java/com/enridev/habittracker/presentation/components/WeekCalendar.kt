@@ -27,6 +27,7 @@ import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
 import java.time.temporal.ChronoUnit
+import java.time.temporal.TemporalAdjusters
 import java.util.Locale
 
 @Composable
@@ -60,10 +61,12 @@ fun InfiniteWeeklyCalendar(
     
     // Only set the initial page on first composition, not when selectedDate changes
     LaunchedEffect(Unit) {
-        val weeksDiff = ChronoUnit.WEEKS.between(
-            today.with(DayOfWeek.SUNDAY), 
-            selectedDate.with(DayOfWeek.SUNDAY)
-        ).toInt()
+        // Find the previous Sunday for today and selected date
+        val todaySunday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
+        val selectedSunday = selectedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
+        
+        // Calculate weeks difference
+        val weeksDiff = ChronoUnit.WEEKS.between(todaySunday, selectedSunday).toInt()
         val targetPage = initialPage + weeksDiff
         
         if (pagerState.currentPage != targetPage) {
@@ -76,7 +79,8 @@ fun InfiniteWeeklyCalendar(
         modifier = modifier.fillMaxWidth()
     ) { page ->
         val weekOffset = page - initialPage
-        val weekStart = today.plusWeeks(weekOffset.toLong()).with(DayOfWeek.SUNDAY)
+        val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
+            .plusWeeks(weekOffset.toLong())
         
         WeeklyView(
             weekStart = weekStart,
