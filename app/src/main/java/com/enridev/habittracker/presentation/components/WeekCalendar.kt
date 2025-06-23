@@ -57,10 +57,9 @@ fun InfiniteWeeklyCalendar(
     val today = LocalDate.now()
     val initialPage = 500 // Start in the middle of a large range
     val pagerState = rememberPagerState(initialPage = initialPage) { 1000 }
-    val coroutineScope = rememberCoroutineScope()
     
-    // When selectedDate changes, scroll to the appropriate page
-    LaunchedEffect(selectedDate) {
+    // Only set the initial page on first composition, not when selectedDate changes
+    LaunchedEffect(Unit) {
         val weeksDiff = ChronoUnit.WEEKS.between(
             today.with(DayOfWeek.SUNDAY), 
             selectedDate.with(DayOfWeek.SUNDAY)
@@ -68,9 +67,7 @@ fun InfiniteWeeklyCalendar(
         val targetPage = initialPage + weeksDiff
         
         if (pagerState.currentPage != targetPage) {
-            coroutineScope.launch {
-                pagerState.animateScrollToPage(targetPage)
-            }
+            pagerState.scrollToPage(targetPage)
         }
     }
 
