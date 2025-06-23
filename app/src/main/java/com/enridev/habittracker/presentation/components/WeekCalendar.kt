@@ -61,12 +61,12 @@ fun InfiniteWeeklyCalendar(
     
     // Only set the initial page on first composition, not when selectedDate changes
     LaunchedEffect(Unit) {
-        // Find the previous Sunday for today and selected date
-        val todaySunday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
-        val selectedSunday = selectedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
+        // Find the previous Monday for today and selected date
+        val todayMonday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+        val selectedMonday = selectedDate.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
         
         // Calculate weeks difference
-        val weeksDiff = ChronoUnit.WEEKS.between(todaySunday, selectedSunday).toInt()
+        val weeksDiff = ChronoUnit.WEEKS.between(todayMonday, selectedMonday).toInt()
         val targetPage = initialPage + weeksDiff
         
         if (pagerState.currentPage != targetPage) {
@@ -79,7 +79,7 @@ fun InfiniteWeeklyCalendar(
         modifier = modifier.fillMaxWidth()
     ) { page ->
         val weekOffset = page - initialPage
-        val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.SUNDAY))
+        val weekStart = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
             .plusWeeks(weekOffset.toLong())
         
         WeeklyView(
