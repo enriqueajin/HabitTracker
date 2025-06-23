@@ -6,12 +6,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -19,9 +22,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.enridev.habittracker.presentation.model.DayUiModel
+import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.TextStyle
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 @Composable
@@ -49,24 +54,38 @@ fun InfiniteWeeklyCalendar(
     selectedDate: LocalDate = LocalDate.now(),
     onDateSelected: (LocalDate) -> Unit
 ) {
-    val totalWeeks = Int.MAX_VALUE // simulate "infinite"
     val today = LocalDate.now()
-    val centerIndex = totalWeeks / 2 // Start in the middle
-    val lazyListState = rememberLazyListState(initialFirstVisibleItemIndex = centerIndex)
-
-    LazyRow(
-        state = lazyListState,
-        modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 16.dp)
-    ) {
-        items(totalWeeks) { index ->
-            val weekStart = today.minusWeeks((centerIndex - index).toLong()).with(DayOfWeek.SUNDAY)
-            WeeklyView(
-                weekStart = weekStart,
-                selectedDate = selectedDate,
-                onDateSelected = onDateSelected
-            )
+    val initialPage = 500 // Start in the middle of a large range
+    val pagerState = rememberPagerState(initialPage = initialPage) { 1000 }
+    val coroutineScope = rememberCoroutineScope()
+    
+    // When selectedDate changes, scroll to the appropriate page
+    LaunchedEffect(selectedDate) {
+        val weeksDiff = ChronoUnit.WEEKS.between(
+            today.with(DayOfWeek.SUNDAY), 
+            selectedDate.with(DayOfWeek.SUNDAY)
+        ).toInt()
+        val targetPage = initialPage + weeksDiff
+        
+        if (pagerState.currentPage != targetPage) {
+            coroutineScope.launch {
+                pagerState.animateScrollToPage(targetPage)
+            }
         }
+    }
+
+    HorizontalPager(
+        state = pagerState,
+        modifier = modifier.fillMaxWidth()
+    ) { page ->
+        val weekOffset = page - initialPage
+        val weekStart = today.plusWeeks(weekOffset.toLong()).with(DayOfWeek.SUNDAY)
+        
+        WeeklyView(
+            weekStart = weekStart,
+            selectedDate = selectedDate,
+            onDateSelected = onDateSelected
+        )
     }
 }
 
@@ -77,8 +96,10 @@ fun WeeklyView(
     onDateSelected: (LocalDate) -> Unit
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.padding(vertical = 16.dp)
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 16.dp)
     ) {
         for (i in 0 until 7) {
             val date = weekStart.plusDays(i.toLong())
